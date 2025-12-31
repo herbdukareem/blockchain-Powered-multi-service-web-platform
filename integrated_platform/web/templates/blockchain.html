@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+
+{% block title %}Blockchain Explorer - Blockchain Platform{% endblock %}
+
+{% block content %}
+<div class="blockchain-page">
+    <h1 class="page-title">
+        <i class="fas fa-link"></i> Blockchain Explorer
+    </h1>
+
+    <div class="blockchain-info card">
+        <h2><i class="fas fa-info-circle"></i> Chain Information</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="label">Total Blocks:</span>
+                <span id="chain-blocks" class="value">0</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Total Transactions:</span>
+                <span id="chain-transactions" class="value">0</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Chain Valid:</span>
+                <span id="chain-validity" class="value">Checking...</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Pending Transactions:</span>
+                <span id="chain-pending" class="value">0</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="performance-metrics card">
+        <h2><i class="fas fa-tachometer-alt"></i> Performance Metrics</h2>
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="metric-content">
+                    <div class="metric-label">Avg Block Time</div>
+                    <div id="avg-block-time" class="metric-value">-</div>
+                    <div class="metric-unit">seconds</div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <div class="metric-content">
+                    <div class="metric-label">Transactions/Block</div>
+                    <div id="avg-tx-per-block" class="metric-value">-</div>
+                    <div class="metric-unit">average</div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <div class="metric-content">
+                    <div class="metric-label">Chain Size</div>
+                    <div id="chain-size" class="metric-value">-</div>
+                    <div class="metric-unit">KB</div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="metric-content">
+                    <div class="metric-label">Throughput</div>
+                    <div id="throughput" class="metric-value">-</div>
+                    <div class="metric-unit">tx/min</div>
+                </div>
+            </div>
+            <div class="metric-card metric-card-latency">
+                <div class="metric-icon">
+                    <i class="fas fa-stopwatch"></i>
+                </div>
+                <div class="metric-content">
+                    <div class="metric-label">Avg TX Latency</div>
+                    <div id="avg-tx-latency" class="metric-value">-</div>
+                    <div class="metric-unit">seconds</div>
+                </div>
+            </div>
+            <div class="metric-card metric-card-success">
+                <div class="metric-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="metric-content">
+                    <div class="metric-label">Min TX Latency</div>
+                    <div id="min-tx-latency" class="metric-value">-</div>
+                    <div class="metric-unit">seconds</div>
+                </div>
+            </div>
+            <div class="metric-card metric-card-warning">
+                <div class="metric-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="metric-content">
+                    <div class="metric-label">Max TX Latency</div>
+                    <div id="max-tx-latency" class="metric-value">-</div>
+                    <div class="metric-unit">seconds</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="metrics-details">
+            <h3><i class="fas fa-stopwatch"></i> Transaction Latency Analysis</h3>
+            <div class="latency-analysis">
+                <div class="latency-stats">
+                    <div class="latency-stat-item">
+                        <div class="latency-stat-label">Average Latency</div>
+                        <div id="latency-avg-detail" class="latency-stat-value">-</div>
+                    </div>
+                    <div class="latency-stat-item">
+                        <div class="latency-stat-label">Median Latency</div>
+                        <div id="latency-median" class="latency-stat-value">-</div>
+                    </div>
+                    <div class="latency-stat-item">
+                        <div class="latency-stat-label">95th Percentile</div>
+                        <div id="latency-p95" class="latency-stat-value">-</div>
+                    </div>
+                    <div class="latency-stat-item">
+                        <div class="latency-stat-label">99th Percentile</div>
+                        <div id="latency-p99" class="latency-stat-value">-</div>
+                    </div>
+                </div>
+                <div class="latency-distribution">
+                    <h4><i class="fas fa-chart-area"></i> Latency Distribution</h4>
+                    <div id="latency-histogram" class="latency-histogram">
+                        <div class="loading">Calculating...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="metrics-details">
+            <h3><i class="fas fa-chart-bar"></i> Transaction Distribution</h3>
+            <div id="tx-distribution" class="tx-distribution">
+                <div class="loading">Calculating...</div>
+            </div>
+        </div>
+
+        <div class="metrics-details">
+            <h3><i class="fas fa-history"></i> Recent Performance</h3>
+            <div class="performance-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Block</th>
+                            <th>Transactions</th>
+                            <th>Mining Time</th>
+                            <th>Hash Rate</th>
+                            <th>Throughput</th>
+                            <th>Avg Latency</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-performance">
+                        <tr><td colspan="7" class="loading">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="blocks-section card">
+        <h2><i class="fas fa-cubes"></i> Blocks</h2>
+        <div id="blocks-container" class="blocks-container">
+            <p class="loading">Loading blockchain...</p>
+        </div>
+    </div>
+
+    <!-- Block Details Modal -->
+    <div id="block-modal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3><i class="fas fa-cube"></i> Block Details</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="block-details"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transaction Details Modal -->
+    <div id="tx-modal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3><i class="fas fa-exchange-alt"></i> Transaction Details</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="tx-details"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/blockchain.js?v=2"></script>
+{% endblock %}
+

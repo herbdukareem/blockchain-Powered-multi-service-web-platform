@@ -1,0 +1,5 @@
+# Placeholder file to ensure the static directory is created.
+
+Static assets (CSS, JavaScript, images) for the web frontend should be
+placed in this directory when building a user interface.  This file
+keeps the directory in version control even if it is otherwise empty.

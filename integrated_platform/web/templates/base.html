@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Integrated Blockchain Platform{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-cube"></i>
+                <span>Blockchain Platform</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/files" class="nav-link"><i class="fas fa-file"></i> Files</a></li>
+                <li><a href="/bookings" class="nav-link"><i class="fas fa-calendar"></i> Bookings</a></li>
+                <li><a href="/transport" class="nav-link"><i class="fas fa-car"></i> Transport</a></li>
+                <li><a href="/blockchain" class="nav-link"><i class="fas fa-link"></i> Blockchain</a></li>
+            </ul>
+            <div class="nav-user">
+                {% if user %}
+                <span class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span class="user-name">{{ user.full_name }}</span>
+                    <span class="user-role">({{ user.role }})</span>
+                </span>
+                <button onclick="logout()" class="btn btn-sm btn-secondary">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Integrated Blockchain Platform | Built with FastAPI & Python</p>
+        </div>
+    </footer>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="/static/js/main.js?v=2"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
+

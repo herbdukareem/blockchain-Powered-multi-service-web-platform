@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Bookings - Blockchain Platform{% endblock %}
+
+{% block content %}
+<div class="bookings-page">
+    <h1 class="page-title">
+        <i class="fas fa-calendar-alt"></i> Service Bookings
+    </h1>
+
+    <div class="page-grid">
+        <div class="create-booking-section card">
+            <h2><i class="fas fa-plus-circle"></i> Create New Booking</h2>
+            <form id="booking-form" class="form">
+                <div class="form-group">
+                    <label for="service-input">
+                        <i class="fas fa-concierge-bell"></i> Service Type
+                    </label>
+                    <select id="service-input" required>
+                        <option value="">Select a service...</option>
+                        <option value="haircut">Haircut</option>
+                        <option value="massage">Massage</option>
+                        <option value="consultation">Consultation</option>
+                        <option value="training">Training Session</option>
+                        <option value="repair">Repair Service</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="user-input">
+                        <i class="fas fa-user"></i> User ID
+                    </label>
+                    <input type="text" id="user-input" placeholder="e.g., user123" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="timeslot-input">
+                        <i class="fas fa-clock"></i> Time Slot
+                    </label>
+                    <input type="datetime-local" id="timeslot-input" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-check"></i> Create Booking
+                </button>
+            </form>
+
+            <div id="booking-result" class="result-box" style="display: none;"></div>
+        </div>
+
+        <div class="bookings-list-section card">
+            <h2><i class="fas fa-list-ul"></i> All Bookings</h2>
+            <div class="filter-tabs">
+                <button class="tab-btn active" data-filter="all">All</button>
+                <button class="tab-btn" data-filter="pending">Pending</button>
+                <button class="tab-btn" data-filter="confirmed">Confirmed</button>
+                <button class="tab-btn" data-filter="cancelled">Cancelled</button>
+            </div>
+            <div id="bookings-list" class="bookings-list">
+                <p class="loading">Loading bookings...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Action Modal -->
+    <div id="action-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="action-title"><i class="fas fa-cog"></i> Booking Action</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="action-form">
+                    <input type="hidden" id="action-booking-id">
+                    <input type="hidden" id="action-type">
+                    
+                    <div class="form-group" id="provider-group">
+                        <label for="provider-input">Provider ID</label>
+                        <input type="text" id="provider-input" placeholder="Enter provider ID">
+                    </div>
+
+                    <div class="form-group" id="user-group">
+                        <label for="cancel-user-input">User ID</label>
+                        <input type="text" id="cancel-user-input" placeholder="Enter your user ID">
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-block" id="action-submit">
+                        <i class="fas fa-check"></i> Confirm
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/bookings.js?v=2"></script>
+{% endblock %}
+

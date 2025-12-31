@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Transport - Blockchain Platform{% endblock %}
+
+{% block content %}
+<div class="transport-page">
+    <h1 class="page-title">
+        <i class="fas fa-truck"></i> Transport Management
+    </h1>
+
+    <div class="page-grid">
+        <div class="create-transport-section card">
+            <h2><i class="fas fa-map-marked-alt"></i> Request Transport</h2>
+            <form id="transport-form" class="form">
+                <div class="form-group">
+                    <label for="origin-input">
+                        <i class="fas fa-map-marker-alt"></i> Origin
+                    </label>
+                    <input type="text" id="origin-input" placeholder="e.g., 123 Main St" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="destination-input">
+                        <i class="fas fa-flag-checkered"></i> Destination
+                    </label>
+                    <input type="text" id="destination-input" placeholder="e.g., 456 Oak Ave" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="transport-user-input">
+                        <i class="fas fa-user"></i> User ID
+                    </label>
+                    <input type="text" id="transport-user-input" placeholder="e.g., user123" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-paper-plane"></i> Request Transport
+                </button>
+            </form>
+
+            <div id="transport-result" class="result-box" style="display: none;"></div>
+        </div>
+
+        <div class="transport-list-section card">
+            <h2><i class="fas fa-list"></i> Transport Requests</h2>
+            <div class="filter-tabs">
+                <button class="tab-btn active" data-filter="all">All</button>
+                <button class="tab-btn" data-filter="pending">Pending</button>
+                <button class="tab-btn" data-filter="assigned">Assigned</button>
+                <button class="tab-btn" data-filter="completed">Completed</button>
+            </div>
+            <div id="transport-list" class="transport-list">
+                <p class="loading">Loading transport requests...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assign Driver Modal -->
+    <div id="assign-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-tie"></i> Assign Driver</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="assign-form">
+                    <input type="hidden" id="assign-request-id">
+                    <div class="form-group">
+                        <label for="driver-input">Driver ID</label>
+                        <input type="text" id="driver-input" placeholder="Enter driver ID" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="assign-provider-input">Provider ID</label>
+                        <input type="text" id="assign-provider-input" placeholder="Enter provider ID" required>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-block">
+                        <i class="fas fa-check"></i> Assign Driver
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Complete Transport Modal -->
+    <div id="complete-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-check-circle"></i> Complete Transport</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="complete-form">
+                    <input type="hidden" id="complete-request-id">
+                    <div class="form-group">
+                        <label for="complete-provider-input">Provider ID</label>
+                        <input type="text" id="complete-provider-input" placeholder="Enter provider ID" required>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-block">
+                        <i class="fas fa-flag-checkered"></i> Mark as Completed
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/transport.js?v=2"></script>
+{% endblock %}
+

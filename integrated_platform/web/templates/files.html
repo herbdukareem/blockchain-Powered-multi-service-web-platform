@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}File Sharing - Blockchain Platform{% endblock %}
+
+{% block content %}
+<div class="files-page">
+    <h1 class="page-title">
+        <i class="fas fa-folder-open"></i> Secure File Sharing
+    </h1>
+
+    <div class="page-grid">
+        <div class="upload-section card">
+            <h2><i class="fas fa-cloud-upload-alt"></i> Upload File</h2>
+            <form id="upload-form" class="form">
+                <div class="form-group">
+                    <label for="file-input">
+                        <i class="fas fa-file"></i> Select File
+                    </label>
+                    <input type="file" id="file-input" required>
+                    <span class="file-name" id="file-name">No file selected</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="owner-input">
+                        <i class="fas fa-user"></i> Owner ID
+                    </label>
+                    <input type="text" id="owner-input" value="{{ user.username }}" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="permitted-users">
+                        <i class="fas fa-users"></i> Permitted Users (comma-separated)
+                    </label>
+                    <input type="text" id="permitted-users" placeholder="e.g., user456, user789">
+                    <small>Leave empty for owner-only access</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-upload"></i> Upload to Blockchain
+                </button>
+            </form>
+
+            <div id="upload-result" class="result-box" style="display: none;"></div>
+        </div>
+
+        <div class="files-list-section card">
+            <h2><i class="fas fa-list"></i> Uploaded Files</h2>
+            <div class="search-box">
+                <input type="text" id="search-files" placeholder="Search files...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div id="files-list" class="files-list">
+                <p class="loading">Loading files...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grant Access Modal -->
+    <div id="grant-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-key"></i> Grant File Access</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="grant-form">
+                    <input type="hidden" id="grant-file-id">
+                    <div class="form-group">
+                        <label for="grant-user">
+                            <i class="fas fa-user"></i> Grant Access To
+                        </label>
+                        <select id="grant-user" required>
+                            <option value="">Select a user...</option>
+                        </select>
+                    </div>
+                    <input type="hidden" id="granter-id" value="{{ user.username }}">
+                    <button type="submit" class="btn btn-success btn-block">
+                        <i class="fas fa-check"></i> Grant Access
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Pass user data to JavaScript
+    window.currentUser = {
+        username: "{{ user.username }}",
+        fullName: "{{ user.full_name }}",
+        role: "{{ user.role }}"
+    };
+</script>
+<script src="/static/js/files.js?v=3"></script>
+{% endblock %}
+
